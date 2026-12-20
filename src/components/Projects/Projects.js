@@ -7,29 +7,55 @@ function Projects({ projects, onProjectClick }) {
       <h2>Meus Projetos</h2>
       <div className="project-grid">
         {projects.map((project, index) => (
-          <div 
+          <article
             className="project-card"
-            key={index} 
-            data-aos="fade-up"
+            key={index}
+            tabIndex={0}
+            role="button"
+            aria-label={`Ver detalhes do projeto ${project.title}`}
             onClick={() => onProjectClick(project)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                onProjectClick(project);
+              }
+            }}
           >
-            <img src={project.imageUrl} alt={project.title} />
+            {project.imageUrl ? (
+              <img src={project.imageUrl} alt={project.title} />
+            ) : (
+              <div className="project-card-placeholder">
+                <span className="project-category-pill">{project.category}</span>
+                <span className="project-placeholder-title">{project.title}</span>
+              </div>
+            )}
             <div className="project-info">
               <h3>{project.title}</h3>
               <div className="technologies">
-                {project.technologies && project.technologies.map((tech, i) => (
-                  <span key={i} className="tech-badge">{tech}</span>
-                ))}
+                {project.technologies &&
+                  project.technologies.map((tech, i) => (
+                    <span key={i} className="tech-badge">
+                      {tech}
+                    </span>
+                  ))}
               </div>
               <p>{project.description}</p>
-              <div className="project-links">
-                <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">GitHub</a>
-                {project.liveUrl !== '#' && 
-                  <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">Demo</a>
-                }
-              </div>
+              {(project.githubUrl !== '#' || project.liveUrl !== '#') && (
+                <div className="project-links" onClick={(e) => e.stopPropagation()}>
+                  {project.githubUrl && project.githubUrl !== '#' && (
+                    <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
+                      GitHub
+                    </a>
+                  )}
+                  {project.liveUrl && project.liveUrl !== '#' && (
+                    <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+                      Demo
+                    </a>
+                  )}
+                </div>
+              )}
             </div>
-          </div>
+          </article>
         ))}
       </div>
     </section>

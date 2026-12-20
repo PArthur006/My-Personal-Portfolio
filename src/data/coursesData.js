@@ -1,51 +1,37 @@
 // src/data/coursesData.js
-// Dados reorganizados: apenas as duas categorias exibidas na aba de Skills
+// Formação técnica e cursos relevantes separados das certificações oficiais
 
 const coursesData = [
   {
-    category: 'Data & Infrastructure',
-    companies: [
-      {
-        name: 'Databricks',
-        items: [
-          'Build Data Pipelines with Lakeflow - Spark Declarative Pipelines',
-          'Data Ingestion with Lakeflow Connect',
-          'Deploy Workloads with Lakeflow Jobs',
-          'DevOps Essentials for Data Engineering'
-        ]
-      },
-      {
-        name: 'Cisco',
-        items: [
-          'Gerenciamento de Ameaças Cibernéticas'
-        ]
-      },
-      {
-        name: 'Oracle',
-        items: [
-          'Oracle Certified Cloud Infrastructure 2025 - Certified Foundations Associate',
-          'Oracle Certified Data Foundations Associate'
-        ]
-      }
+    institution: 'SENAI',
+    categories: ['Software Engineering', 'Data & Infrastructure'],
+    items: [
+      'Qualificação em Desenvolvimento Full-Stack - Concluído',
+      'Técnico em Desenvolvimento de Sistemas - Em andamento'
     ]
   },
   {
-    category: 'Software Engineering',
-    companies: [
-      {
-        name: 'DSA',
-        items: [
-          'Fund Python - DataScience e ML',
-          'Fund Python e IA'
-        ]
-      },
-      {
-        name: 'Akad',
-        items: [
-          'Fullstack Developer'
-        ]
-      }
+    institution: 'Databricks Academy',
+    categories: ['Data & Infrastructure', 'Data & Security', 'Data & Analytics'],
+    items: [
+      'Lakeflow Spark Declarative Pipelines',
+      'Lakeflow Connect',
+      'Lakeflow Jobs',
+      'DevOps Essentials for Data Engineering'
     ]
+  },
+  {
+    institution: 'Data Science Academy',
+    categories: ['Data & Analytics', 'Data & Infrastructure'],
+    items: [
+      'Python para Análise de Dados e Machine Learning',
+      'Fundamentos de Python e Aplicações de IA'
+    ]
+  },
+  {
+    institution: 'Akad / DIO',
+    categories: ['Software Engineering'],
+    items: ['Fullstack Developer']
   }
 ];
 

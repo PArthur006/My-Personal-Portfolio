@@ -1,91 +1,71 @@
-/* Estilos da Seção de Cursos e Certificados */
+/* Seção de Cursos & Trilhas — Centralizada */
 #courses {
-  padding: 60px 20px;
-  text-align: center;
-}
-
-#courses h2 {
-  color: var(--text-color);
-  border-bottom: 2px solid var(--text-color);
-  display: inline-block;
-  padding-bottom: 5px;
-  margin-bottom: 40px;
+  background-color: var(--bg-primary);
+  border-bottom: none;
 }
 
 .courses-container {
-  max-width: 1200px;
+  max-width: 1120px;
   margin: 0 auto;
 }
 
-.course-category {
-  margin-bottom: 40px;
-}
-
-.course-category h3 {
-  color: var(--text-color);
-  font-size: 1.8rem;
-  text-align: left;
-  border-bottom: 1px solid #555;
-  padding-bottom: 10px;
-  margin-bottom: 20px;
-}
-
 .cert-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 20px;
   list-style: none;
   padding: 0;
-  justify-items: center; /* Adicionado para centralizar os cards */
+  margin: 0;
 }
 
 .cert-card {
-  background: var(--card-bg);
-  padding: 20px;
-  border-radius: 8px;
+  flex: 1 1 300px;
+  max-width: 360px;
+  width: 100%;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  padding: 24px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
   text-align: left;
-  max-width: 400px; /* Adicionado tamanho máximo */
-  margin: 0 auto; /* Centraliza o card quando há espaço */
-  transition: transform 0.3s ease, box-shadow 0.3s ease; /* Foco em transform e box-shadow para hover */
-  backface-visibility: hidden;
-  transform: translateY(0); /* Define um estado inicial explícito para o transform */
-  will-change: transform, box-shadow;
+  transition: var(--transition-base);
 }
 
 .cert-card:hover {
-  transform: translateY(-5px); /* Animação de hover */
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5); /* Sombra mais pronunciada no hover */
+  transform: translateY(-3px);
+  border-color: var(--accent-neon);
+  box-shadow: var(--shadow-card-hover);
 }
 
 .cert-card h4 {
-  color: var(--text-color);
-  margin-top: 0;
+  color: var(--text-primary);
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 0 0 14px 0;
   display: flex;
   align-items: center;
   gap: 10px;
 }
 
+.course-icon {
+  color: var(--accent-primary);
+  flex-shrink: 0;
+}
+
 .cert-card ul {
-  list-style: disc; /* Adiciona marcadores de lista */
-  padding-left: 20px; /* Adiciona recuo à esquerda */
-  margin-top: 10px;
+  list-style: disc;
+  padding-left: 20px;
+  margin: 0;
+  color: var(--text-secondary);
 }
 
 .cert-card li {
-  margin-bottom: 8px; /* Aumenta o espaçamento entre os itens */
+  margin-bottom: 8px;
+  font-size: 0.94rem;
+  line-height: 1.55;
 }
 
-/* Media Query para Telas Menores */
-@media (max-width: 480px) {
-  .cert-list {
-    grid-template-columns: 1fr;
-  }
-
-  #courses {
-    padding: 40px 10px;
-  }
-
-  .course-category h3 {
-    font-size: 1.5rem;
-  }
+.cert-card li:last-child {
+  margin-bottom: 0;
 }

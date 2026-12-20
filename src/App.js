@@ -3,37 +3,55 @@ import './App.css';
 import Header from './components/Header/Header';
 import Home from './components/Home/Home';
 import ProjectsPage from './components/ProjectsPage/ProjectsPage';
-import AOS from 'aos';
-import 'aos/dist/aos.css'; // Importe o CSS do AOS
 import { ThemeProvider } from './contexts/ThemeContext';
+import contactData from './data/contactData';
 
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+
+function AnimatedRoutes() {
+  const location = useLocation();
+
+  useEffect(() => {
+    if (!location.hash) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [location.pathname, location.hash]);
+
+  return (
+    <div key={location.pathname} className="page-transition">
+      <Routes location={location}>
+        <Route path="/" element={<Home />} />
+        <Route path="/projects" element={<ProjectsPage />} />
+      </Routes>
+    </div>
+  );
+}
 
 function App() {
-  useEffect(() => {
-    AOS.init({
-      duration: 1000, // Duração da animação em milissegundos
-      once: true, // Animar apenas uma vez
-    });
-  }, []);
-
   return (
     <Router>
       <ThemeProvider>
         <div className="App">
           <Header />
 
-          <main>
-            <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/projects" element={<ProjectsPage />} />
-            </Routes>
+          <main id="main-content">
+            <AnimatedRoutes />
           </main>
 
           <footer>
-            <p>Todos os direitos reservados ao desenvolvedor 
-              <a href="https://github.com/PArthur006"> Pedro Arthur Rodrigues</a>
-            </p>
+            <div className="footer-inner">
+              <p>
+                © {new Date().getFullYear()}{' '}
+                <a
+                  href={contactData.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Pedro Arthur Rodrigues
+                </a>
+                {contactData.websiteLabel ? ` · ${contactData.websiteLabel}` : ''}
+              </p>
+            </div>
           </footer>
         </div>
       </ThemeProvider>

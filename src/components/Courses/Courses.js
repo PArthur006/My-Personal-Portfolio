@@ -1,21 +1,29 @@
 import React from 'react';
+import { FaGraduationCap } from 'react-icons/fa';
 import './Courses.css';
 
 function Courses({ courses }) {
+  if (!courses || courses.length === 0) {
+    return null;
+  }
+
   return (
     <section id="courses">
-      <h2>Cursos e Certificados</h2>
+      <h2>Formação & Cursos Relevantes</h2>
       <div className="courses-container">
         <div className="cert-list">
           {courses.map((course, index) => (
-            <div className="cert-card" key={index} data-aos="fade-up">
-              <h4><i className="fas fa-graduation-cap"></i> {course.institution}</h4>
+            <article className="cert-card" key={index}>
+              <h4>
+                <FaGraduationCap aria-hidden="true" className="course-icon" />
+                {course.institution}
+              </h4>
               <ul>
                 {course.items.map((item, i) => (
                   <li key={i}>{item}</li>
                 ))}
               </ul>
-            </div>
+            </article>
           ))}
         </div>
       </div>

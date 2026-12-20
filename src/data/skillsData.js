@@ -1,35 +1,60 @@
 // src/data/skillsData.js
 // Dados centralizados das skills técnicas, organizados por categoria
 
-import { FaReact, FaPython, FaJava, FaGitAlt, FaLinux, FaFigma, FaDatabase } from 'react-icons/fa';
-import { SiJson } from 'react-icons/si';
-import { DiJavascript1 } from 'react-icons/di';
+import {
+  FaAngular,
+  FaCogs,
+  FaDatabase,
+  FaGitAlt,
+  FaLinux,
+  FaPython,
+  FaReact,
+  FaShieldAlt
+} from 'react-icons/fa';
+import {
+  SiApachespark,
+  SiDotnet,
+  SiGnubash,
+  SiJavascript,
+  SiPandas,
+  SiPytest,
+  SiStreamlit,
+  SiTailwindcss,
+  SiTypescript
+} from 'react-icons/si';
 
 const skillsData = [
   {
-    category: 'Data & Infrastructure',
+    category: 'Dados, Engenharia & Governança',
     skills: [
       { name: 'SQL', IconComponent: FaDatabase },
-      { name: 'ETL', textIcon: 'ETL' },
-      { name: 'Cloud', textIcon: '☁️' },
-      { name: 'Linux', IconComponent: FaLinux },
-    ]
-  },
-  {
-    category: 'Software Engineering',
-    skills: [
-      { name: 'Java', IconComponent: FaJava },
       { name: 'Python', IconComponent: FaPython },
-      { name: 'Git', IconComponent: FaGitAlt },
-      { name: 'JSON', IconComponent: SiJson },
+      { name: 'PySpark', IconComponent: SiApachespark },
+      { name: 'ETL / ELT', IconComponent: FaCogs },
+      { name: 'Pandas', IconComponent: SiPandas },
+      { name: 'Boas práticas de LGPD', IconComponent: FaShieldAlt }
     ]
   },
   {
-    category: 'Web Technologies',
+    category: 'Back-end, DevOps & Infraestrutura',
     skills: [
+      { name: 'C# / .NET', IconComponent: SiDotnet },
+      { name: 'C / C++', IconComponent: FaCogs },
+      { name: 'Linux', IconComponent: FaLinux },
+      { name: 'Git / GitFlow', IconComponent: FaGitAlt },
+      { name: 'Bash / Shell', IconComponent: SiGnubash },
+      { name: 'pytest', IconComponent: SiPytest },
+      { name: 'Streamlit / Plotly', IconComponent: SiStreamlit }
+    ]
+  },
+  {
+    category: 'Front-end & Web',
+    skills: [
+      { name: 'Angular', IconComponent: FaAngular },
       { name: 'React', IconComponent: FaReact },
-      { name: 'JavaScript', IconComponent: DiJavascript1 },
-      { name: 'Figma', IconComponent: FaFigma },
+      { name: 'TypeScript', IconComponent: SiTypescript },
+      { name: 'JavaScript', IconComponent: SiJavascript },
+      { name: 'Tailwind CSS', IconComponent: SiTailwindcss },
     ]
   }
 ];

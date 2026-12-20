@@ -1,104 +1,152 @@
-/* Estilos da Seção de Projetos */
+/* Grade e Cards de Projetos - Design System Editorial */
 #projects {
-  padding: 60px 20px;
-  text-align: center;
-}
-
-#projects h2 {
-  color: var(--text-color);
-  border-bottom: 2px solid var(--text-color);
-  display: inline-block;
-  padding-bottom: 5px;
-  margin-bottom: 40px;
+  background-color: var(--bg-primary);
 }
 
 .project-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-  gap: 40px;
-  max-width: 1200px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+  max-width: 1120px;
   margin: 0 auto;
 }
 
 .project-card {
-  background: var(--card-bg);
-  border-radius: 8px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
   overflow: hidden;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
-  transition: transform 0.3s ease, box-shadow 0.3s ease; /* Foco em transform e box-shadow para hover */
-  max-width: 400px; /* Adicionado tamanho máximo */
-  margin: 0 auto; /* Centraliza o card quando há espaço */
-  backface-visibility: hidden;
-  transform: translateY(0); /* Define um estado inicial explícito para o transform */
-  will-change: transform, box-shadow;
+  box-shadow: var(--shadow-card);
+  transition: var(--transition-base);
+  flex: 1 1 320px;
+  max-width: 380px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
   cursor: pointer;
 }
 
-.project-card[data-aos]:hover {
-  transform: translateY(-10px) scale(1.15);
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.6); /* Sombra mais pronunciada no hover */
+.project-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent-neon);
+  box-shadow: var(--shadow-card-hover);
 }
 
 .project-card img {
   width: 100%;
-  height: 200px;
+  height: 188px;
   object-fit: cover;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.project-card-placeholder {
+  width: 100%;
+  height: 160px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  background-color: var(--bg-subtle);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.project-category-pill {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  background-color: var(--accent-secondary-soft);
+  color: var(--accent-secondary);
+}
+
+.project-placeholder-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.015em;
 }
 
 .project-info {
-  padding: 20px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
 }
 
 .project-info h3 {
-  color: var(--text-color);
-  margin-top: 0;
+  color: var(--text-primary);
+  font-size: 1.18rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin: 0 0 12px 0;
+}
+
+.project-info p {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin: 0 0 20px 0;
+  flex: 1;
 }
 
 .technologies {
-  margin-bottom: 15px;
+  margin-bottom: 14px;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  justify-content: center;
+  gap: 6px;
 }
 
 .tech-badge {
-  background-color: var(--link-color);
-  color: var(--background-color);
-  padding: 5px 10px;
-  border-radius: 15px;
-  font-size: 0.8em;
-  font-weight: 600;
+  font-family: var(--font-mono);
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  padding: 3px 9px;
+  border-radius: var(--radius-sm);
+  font-size: 0.76rem;
+  font-weight: 500;
 }
 
 .project-links {
-  margin-top: 20px;
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
 .project-links a {
-  color: var(--background-color);
-  background-color: var(--text-color);
-  padding: 10px 20px;
-  border-radius: 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--accent-primary);
+  background-color: var(--accent-primary-soft);
+  border: 1px solid transparent;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
   text-decoration: none;
-  margin-right: 10px;
-  transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+  transition: var(--transition-base);
 }
 
 .project-links a:hover {
-  background-color: var(--link-color);
-  color: var(--text-color);
-  transform: scale(1.1);
+  background-color: var(--accent-primary);
+  color: var(--accent-primary-text);
 }
 
-/* Media Query para Telas Menores */
-@media (max-width: 480px) {
+@media (max-width: 640px) {
   .project-grid {
     grid-template-columns: 1fr;
-    gap: 20px;
+    gap: 18px;
   }
 
-  #projects {
-    padding: 40px 10px;
+  .project-info {
+    padding: 20px;
   }
 }

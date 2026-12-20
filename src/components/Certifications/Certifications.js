@@ -1,80 +1,75 @@
 import React, { useState } from 'react';
-import Slider from 'react-slick';
-import Lightbox from "yet-another-react-lightbox";
-import Captions from "yet-another-react-lightbox/plugins/captions";
-import "yet-another-react-lightbox/styles.css";
-import "yet-another-react-lightbox/plugins/captions.css";
-import './Certifications.css'; 
-import "slick-carousel/slick/slick.css";
-import "slick-carousel/slick/slick-theme.css";
+import Lightbox from 'yet-another-react-lightbox';
+import Captions from 'yet-another-react-lightbox/plugins/captions';
+import 'yet-another-react-lightbox/styles.css';
+import 'yet-another-react-lightbox/plugins/captions.css';
+import './Certifications.css';
 import certificationsData from '../../data/certificationsData';
 
 function Certifications() {
   const [open, setOpen] = useState(false);
-  const [index, setIndex] = useState(0);
+  const [lightboxIndex, setLightboxIndex] = useState(0);
 
-  const toggleLightbox = (idx) => {
-    setIndex(idx);
-    setOpen(true);
-  };
+  const imageCerts = certificationsData.filter((cert) => Boolean(cert.image));
 
-  const itemCount = certificationsData.length;
-  const defaultSlidesToShow = 3;
-  const slidesToShow = Math.min(defaultSlidesToShow, Math.max(1, itemCount));
-  const isInfinite = itemCount > slidesToShow;
-
-  const settings = {
-    dots: false, // Desativa os indicadores de página
-    arrows: false, // Desativa os botões de navegação
-    infinite: isInfinite,
-    speed: isInfinite ? 5000 : 600,
-    autoplay: itemCount > 1,
-    autoplaySpeed: isInfinite ? 1000 : 3000,
-    slidesToShow,
-    slidesToScroll: 1,
-    cssEase: isInfinite ? 'linear' : 'ease',
-    responsive: [
-      {
-        breakpoint: 1024,
-        settings: {
-          slidesToShow: Math.min(2, slidesToShow),
-        }
-      },
-      {
-        breakpoint: 600,
-        settings: {
-          slidesToShow: 1,
-        }
-      }
-    ]
+  const openLightboxForCert = (cert) => {
+    const idx = imageCerts.findIndex((item) => item.id === cert.id);
+    if (idx !== -1) {
+      setLightboxIndex(idx);
+      setOpen(true);
+    }
   };
 
   return (
-    <section id="certifications" data-aos="fade-up">
-      <h2>Minhas Certificações</h2>
-      <div className="cert-carousel-container">
-        <Slider {...settings}>
-          {certificationsData.map((cert, idx) => (
-            <div key={idx} className="cert-item">
-              <img 
-                src={cert.image} 
-                alt={cert.title} 
-                className="cert-image" 
-                onClick={() => toggleLightbox(idx)}
-              />
-              <h3 className="cert-title">{cert.title}</h3>
-              <p className="cert-issuer">{cert.issuer}</p>
-            </div>
-          ))}
-        </Slider>
+    <section id="certifications">
+      <h2>Certificações Oficiais</h2>
+      <div className="cert-grid">
+        {certificationsData.map((cert) => {
+          const verifyUrl = cert.validationUrl || (cert.link && cert.link !== '#' ? cert.link : '');
+          return (
+            <article key={cert.id} className="cert-item">
+              {cert.image ? (
+                <button
+                  type="button"
+                  className="cert-image-button"
+                  onClick={() => openLightboxForCert(cert)}
+                  aria-label={`Ampliar certificado ${cert.title}`}
+                >
+                  <img src={cert.image} alt={cert.title} className="cert-image" />
+                </button>
+              ) : (
+                <div className="cert-placeholder">
+                  <span className="cert-placeholder-badge">Certificação Oficial</span>
+                </div>
+              )}
+              <div className="cert-body">
+                <h3 className="cert-title">{cert.title}</h3>
+                <p className="cert-issuer">
+                  {cert.issuer}
+                  {cert.date ? ` · ${cert.date}` : ''}
+                </p>
+                {verifyUrl && (
+                  <a
+                    href={verifyUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="cert-verify-link"
+                  >
+                    Validar credencial ↗
+                  </a>
+                )}
+              </div>
+            </article>
+          );
+        })}
       </div>
 
-      {open && (
+      {open && imageCerts.length > 0 && (
         <Lightbox
           open={open}
           close={() => setOpen(false)}
-          slides={certificationsData.map(cert => ({ src: cert.image, title: cert.title }))}
-          index={index}
+          slides={imageCerts.map((cert) => ({ src: cert.image, title: cert.title }))}
+          index={lightboxIndex}
           plugins={[Captions]}
         />
       )}

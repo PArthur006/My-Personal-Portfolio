@@ -1,66 +1,77 @@
-# Portfólio Pessoal em React
+# Portfólio Pessoal — Pedro Arthur Rodrigues
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
 ![React](https://img.shields.io/badge/React-18.3.1-61DAFB?logo=react)
 ![Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-black?logo=vercel)
 
-Este é o repositório do meu portfólio pessoal, uma Single-Page Application (SPA) desenvolvida para exibir meus projetos, certificações e habilidades de forma moderna, limpa e com uma experiência de usuário intuitiva.
+Single-Page Application (SPA) desenvolvida em React para apresentar minha trajetória em **Engenharia de Dados & Back-end**, experiências, projetos, certificações oficiais e cursos relevantes.
 
-**➡️ [Acesse a versão ao vivo aqui!](https://parthur.dev/)**
-
-<div align='center'>
- <img width="1091" height="566" alt="Image" src="https://github.com/user-attachments/assets/68dd7471-81f1-49eb-92c1-13b549f87f5c" />
-</div> 
+**➡️ [Acesse a versão ao vivo em parthur.dev](https://parthur.dev/)**
 
 ---
 
-## ✨ Funcionalidades Principais
-
-* **Troca Dinâmica de Tema:** Alterna entre temas claro (Light) e escuro (Dark) com um clique, utilizando a Context API do React e variáveis CSS para uma transição suave.
-* **Fundo Interativo:** A seção de boas-vindas possui um fundo de partículas dinâmico e interativo que reage ao movimento do mouse e adapta suas cores de acordo com o tema selecionado.
-* **Exibição de Projetos:** Galeria de projetos com cards que exibem imagem, título, tecnologias utilizadas (em formato de badges) e links para a demo e o repositório. Um modal com carrossel é acionado para exibir mais detalhes.
-* **Exibição de Certificações:** Seção dedicada para certificações, apresentadas em um carrossel com rolagem automática.
-* **Design Totalmente Responsivo:** A interface é otimizada para uma visualização perfeita em qualquer dispositivo, de desktops a celulares.
-* **Navegação Suave:** Utiliza `react-router-hash-link` para uma rolagem suave e precisa entre as diferentes seções da página.
-* **Formulário de Contato Funcional:** Um formulário de contato integrado com **EmailJS** que permite o envio de mensagens diretamente para minha caixa de entrada.
 
 ## 🚀 Tecnologias Utilizadas
 
-Este projeto foi construído utilizando um ecossistema moderno de desenvolvimento front-end:
-
-* **Core:** [React.js](https://reactjs.org/) (com Hooks e Componentes Funcionais)
-* **Boilerplate:** [Create React App](https://create-react-app.dev/)
-* **Estilização:** [CSS3](https://developer.mozilla.org/pt-BR/docs/Web/CSS) (com Variáveis CSS para Theming)
-* **Roteamento:** [React Router DOM](https://reactrouter.com/)
-* **Animações:**
-    * [AOS (Animate On Scroll)](https://michalsnik.github.io/aos/)
-    * [Particles.js](https://particles.js.org/) (via `@tsparticles/react` e `@tsparticles/slim`)
-* **Ícones:** [React Icons](https://react-icons.github.io/react-icons/) e [Font Awesome](https://fontawesome.com/)
-* **Carrossel:** [React Slick](https://react-slick.neostack.com/)
-* **Formulários:** [EmailJS](https://www.emailjs.com/)
+- **Core:** [React.js 18](https://reactjs.org/) + [React Router DOM](https://reactrouter.com/) + `react-router-hash-link`
+- **Estilização:** CSS3 com variáveis globais (Design Tokens), Flexbox/Grid responsivo e transições sutis
+- **Fontes:** `Inter` e `JetBrains Mono` (Google Fonts)
+- **Ícones & Mídia:** [React Icons](https://react-icons.github.io/react-icons/) e [Yet Another React Lightbox](https://yet-another-react-lightbox.com/)
+- **Backend Serverless / Deploy:** Vercel (`/api/contact`) + EmailJS
 
 ## 📂 Estrutura de Pastas
 
-O projeto segue uma estrutura de pastas modular e organizada para facilitar a manutenção e escalabilidade.
-
 ```text
 My-Personal-Portfolio/
-├── my-portfolio-react/             # A aplicação React principal
-│   ├── public/                     # Ativos estáticos (imagens, index.html, favicon)
-│   ├── src/                        # Código fonte React
-│   │   ├── App.js                  # Componente principal, configura o roteamento
-│   │   ├── index.css               # Variáveis CSS globais para temas
-│   │   ├── components/             # Componentes de UI reutilizáveis
-│   │   │   ├── Header/             # Barra de navegação e seletor de tema
-│   │   │   ├── Home/               # Página inicial (integra as seções)
-│   │   │   ├── Background/         # Fundo de partículas
-│   │   │   ├── Projects/           # Listagem de projetos e cards
-│   │   │   ├── ProjectModal/       # Modal com detalhes dos projetos
-│   │   │   └── ...                 # Demais componentes por seção
-│   │   └── contexts/               # React Context API
-│   │       └── ThemeContext.js     # Provedor do estado de tema (Light/Dark)
-│   ├── package.json                # Dependências e scripts
-│   └── ...
-├── .gitignore
-├── LICENSE
-└── README.md                       # Este arquivo
+├── api/
+│   └── contact.js                  # Rota serverless para envio de e-mails
+├── public/
+│   ├── assets/images/              # Foto profissional, screenshots e badges
+│   └── index.html                  # Metadados e importação de fontes
+├── src/
+│   ├── App.js                      # Roteamento e transições entre páginas
+│   ├── App.css                     # Layout global, Hero, botões e rodapé
+│   ├── index.css                   # Tokens CSS (Light / Dark Mode)
+│   ├── contexts/
+│   │   └── ThemeContext.js         # Gerenciamento e persistência de tema
+│   ├── data/                       # Dados desacoplados da interface
+│   │   ├── aboutData.js
+│   │   ├── certificationsData.js
+│   │   ├── contactData.js
+│   │   ├── coursesData.js
+│   │   ├── projectsData.js
+│   │   └── skillsData.js
+│   └── components/
+│       ├── About/                  # Resumo, timeline, skills e idiomas
+│       ├── Certifications/         # Grade responsiva + Lightbox
+│       ├── Contact/                # Formulário e links de contato
+│       ├── Courses/                # Formação técnica e trilhas
+│       ├── FeaturedProjects/       # Destaques da Home
+│       ├── Header/                 # Barra de navegação fixa
+│       ├── Home/                   # Página inicial
+│       ├── ProjectModal/           # Modal com galeria acessível
+│       ├── Projects/               # Grade de cards de projeto
+│       ├── ProjectsPage/           # Catálogo completo com filtros
+│       └── ThemeSwitcher/          # Alternador de tema
+├── package.json
+└── README.md
+```
+
+## 💻 Como Executar Localmente
+
+```bash
+npm install
+npm start
+```
+
+> **Dica (Linux):** se ocorrer `Watchpack Error: ENOSPC`, execute com `WATCHPACK_POLLING=true npm start`.
+
+Para gerar o build de produção:
+
+```bash
+npm run build
+```
+
+## 📄 Licença
+
+Este projeto está sob a licença MIT. Veja o arquivo [LICENSE](LICENSE) para mais detalhes.

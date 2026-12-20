@@ -1,50 +1,84 @@
-/* Estilos do Cabeçalho de Navegação */
+/* Cabeçalho editorial minimalista */
 #navbar {
-  background: var(--header-bg); /* Tom de roxo/azul escuro */
-  padding: 1rem;
+  background: var(--header-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-color);
   position: fixed;
   top: 0;
+  left: 0;
   width: 100%;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
-  z-index: 10;
+  z-index: 100;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.navbar-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 64px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.navbar-brand {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--text-primary);
+  text-decoration: none;
+  letter-spacing: -0.02em;
+  transition: color 0.2s ease;
+}
+
+.navbar-brand .brand-dot {
+  color: var(--accent-primary);
+}
+
+.navbar-brand:hover {
+  color: var(--accent-primary);
 }
 
 #navbar nav {
   display: flex;
-  justify-content: center;
   align-items: center;
+  gap: 6px;
 }
 
-#navbar a {
-  color: var(--text-color); /* Azul claro */
-  margin: 0 10px;
+#navbar nav a {
+  color: var(--text-secondary);
   text-decoration: none;
-  font-weight: bold;
-  padding: 10px 15px;
-  border-radius: 8px;
-  transition: color 0.3s ease-in-out, transform 0.3s ease-in-out, background-color 0.3s ease-in-out;
-  display: inline-block; /* Garante que o transform funcione bem */
+  font-weight: 500;
+  font-size: 0.9375rem;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  transition: color 0.2s ease, background-color 0.2s ease;
 }
 
-#navbar a:hover {
-  color: var(--link-color); /* Branco puro para destaque */
-  transform: scale(1.2);
-  background-color: rgba(165, 197, 255, 0.1);
+#navbar nav a:hover,
+#navbar nav a.nav-active {
+  color: var(--accent-primary);
+  background-color: var(--accent-primary-soft);
 }
 
-.theme-switcher {
-  margin-left: auto;
-  margin-right: 20px; /* Adicionado margem à direita */
-}
-
-/* Media Query para Telas Menores */
-@media (max-width: 480px) {
-  #navbar {
-    padding: 1rem 0.5rem;
-    text-align: center;
+@media (max-width: 640px) {
+  .navbar-inner {
+    padding: 0 14px;
+    height: 58px;
   }
-  #navbar a {
-    margin: 0 8px;
+
+  .navbar-brand {
     font-size: 0.9rem;
+  }
+
+  #navbar nav {
+    gap: 2px;
+  }
+
+  #navbar nav a {
+    padding: 6px 8px;
+    font-size: 0.85rem;
   }
 }

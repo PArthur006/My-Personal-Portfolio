@@ -1,7 +1,10 @@
 // src/data/contactData.js
-// Links e configurações de contato centralizados
+// Links, metadados e configurações de contato centralizados
 
 const contactData = {
+  location: 'Brasília, DF - Brasil',
+  website: 'https://parthur.dev',
+  websiteLabel: 'parthur.dev',
   linkedin: 'https://www.linkedin.com/in/parthurrod06/',
   github: 'https://github.com/PArthur006',
   instagram: 'https://www.instagram.com/parthur06',

@@ -1,255 +1,253 @@
-/* Estilos globais */
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  background-color: var(--background-color); /* Fundo escuro */
-  color: var(--text-color); /* Texto claro */
-}
-
+/* Layout Global - Editorial / Swiss Design System */
 .App {
-  text-align: center;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
 }
 
-
-
-/* Estilos das Seções */
 main {
-  padding-top: 80px; /* Espaço para o cabeçalho fixo */
+  flex: 1;
+  padding-top: 64px;
+}
+
+.page-transition {
+  animation: pageTransitionIn 0.28s ease-out;
+}
+
+@keyframes pageTransitionIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 section {
-  padding: 60px 20px;
-  border-bottom: 1px solid var(--border-color); /* Linha sutil para separar seções */
+  padding: 80px 24px;
+  border-bottom: 1px solid var(--border-color);
 }
 
-section h1, section h2 {
-  color: var(--link-color); /* Azul claro para títulos */
-}
-
-#welcome-section {
-  min-height: 80vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  position: relative; /* Essencial para conter as partículas */
-  overflow: hidden; /* Garante que as partículas não vazem */
-  background: radial-gradient(circle, rgba(42, 27, 139, 0.4) 0%, rgba(0, 25, 53, 0) 60%);
-}
-
-#welcome-section .particle-canvas {
-  position: absolute !important; /* Força o posicionamento correto */
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 1; /* Fica atrás do conteúdo */
-}
-
-.welcome-content {
-  position: relative;
-  z-index: 2; /* Fica na frente das partículas */
-  color: var(--text-color);
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
-}
-
-/* Estilos globais */
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  background-color: var(--background-color); /* Fundo escuro */
-  color: var(--text-color); /* Texto claro */
-}
-
-.App {
+section h2 {
+  font-size: clamp(1.6rem, 2.5vw, 2.1rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+  margin: 0 auto 36px auto;
+  max-width: 1120px;
   text-align: center;
 }
 
-
-
-/* Estilos das Seções */
-main {
-  padding-top: 80px; /* Espaço para o cabeçalho fixo */
-}
-
-section {
-  padding: 60px 20px;
-  border-bottom: 1px solid var(--border-color); /* Linha sutil para separar seções */
-}
-
-section h1, section h2 {
-  color: var(--link-color); /* Azul claro para títulos */
-}
-
+/* Hero Section */
 #welcome-section {
-  min-height: 80vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  position: relative; /* Essencial para conter as partículas */
-  overflow: hidden; /* Garante que as partículas não vazem */
-  background: radial-gradient(circle, rgba(42, 27, 139, 0.4) 0%, rgba(0, 25, 53, 0) 60%);
-}
-
-#welcome-section .particle-canvas {
-  position: absolute !important; /* Força o posicionamento correto */
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 1; /* Fica atrás do conteúdo */
+  padding: 88px 24px 80px 24px;
+  background-color: var(--bg-primary);
+  border-bottom: 1px solid var(--border-color);
 }
 
 .welcome-content {
-  position: relative;
-  z-index: 2; /* Fica na frente das partículas */
-  color: var(--text-color);
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 56px;
+}
+
+.hero-text {
+  text-align: left;
+}
+
+.hero-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-primary);
+  margin: 0 0 12px 0;
+}
+
+#welcome-section h1 {
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  margin: 0 0 20px 0;
+  color: var(--text-primary);
+}
+
+.hero-subtitle {
+  font-size: clamp(1.02rem, 1.4vw, 1.175rem);
+  line-height: 1.65;
+  max-width: 660px;
+  margin: 0 0 28px 0;
+  color: var(--text-secondary);
+}
+
+.hero-tags {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 32px 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: 700px;
+}
+
+.hero-tag {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--accent-secondary);
+  background-color: var(--accent-secondary-soft);
+  border: 1px solid transparent;
+  padding: 5px 12px;
+  border-radius: var(--radius-sm);
+  transition: var(--transition-base);
+}
+
+[data-theme='dark'] .hero-tag {
+  border-color: rgba(16, 185, 129, 0.25);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+}
+
+/* Botões Padrão do Design System */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 12px 22px;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: var(--transition-base);
+}
+
+.btn-primary {
+  background-color: var(--accent-primary);
+  color: var(--accent-primary-text);
+  border-color: var(--accent-primary);
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-primary-hover);
+  border-color: var(--accent-primary-hover);
+}
+
+.btn-secondary {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border-color: var(--border-color);
+}
+
+.btn-secondary:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+  background-color: var(--accent-primary-soft);
+}
+
+.hero-avatar-wrapper {
+  display: flex;
+  justify-content: center;
 }
 
 .profile-picture {
-  width: 300px;
-  height: 300px;
-  border-radius: 50%;
-  border: 3px solid var(--text-color);
+  width: 220px;
+  height: 220px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
   object-fit: cover;
-  margin-bottom: 20px;
+  box-shadow: var(--shadow-card);
 }
 
-#welcome-section h1 {
-  font-size: 3rem;
-  background-image: linear-gradient(45deg, rgb(165, 197, 255), #ffffff);
-  background-clip: text;
-  -webkit-background-clip: text; /* Para compatibilidade com Safari */
-  color: transparent;
-}
-
-#featured-projects h2 {
-  color: var(--text-color);
-  border-bottom: 2px solid var(--text-color);
-  display: inline-block;
-  padding-bottom: 5px;
-  margin-bottom: 40px;
+/* Seção Projetos em Destaque na Home */
+#featured-projects {
+  background-color: var(--bg-primary);
 }
 
 /* Rodapé */
 footer {
-  padding: 1px;
-  background: var(--card-bg);
-  margin: auto;
+  background-color: var(--bg-surface);
+  border-top: 1px solid var(--border-color);
+  padding: 28px 24px;
+}
+
+.footer-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.footer-inner p {
+  margin: 0;
 }
 
 footer a {
-  color: var(--link-color);
+  color: var(--accent-primary);
   text-decoration: none;
-  transition: transform 0.3s ease; /* Adicionado para animação suave */
-  display: inline-block;
-  padding: 0px 10px;
+  font-weight: 500;
+  transition: color 0.2s ease;
 }
 
 footer a:hover {
-  transform: scale(1.08);
-  text-decoration: underline;
-}
-
-[data-theme='light'] #welcome-section {
-  background: radial-gradient(circle, rgba(42, 27, 139, 0.1) 0%, rgba(0, 25, 53, 0) 60%);
-}
-
-[data-theme='light'] .welcome-content {
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
-}
-
-[data-theme='light'] #welcome-section h1 {
-  background-image: linear-gradient(45deg, #0d8bf2, #0056b3);
-}
-
-
-#welcome-section h1 {
-  font-size: 3rem;
-  background-image: linear-gradient(45deg, rgb(165, 197, 255), #ffffff);
-  background-clip: text;
-  -webkit-background-clip: text; /* Para compatibilidade com Safari */
-  color: transparent;
-}
-
-#featured-projects h2 {
-  color: var(--text-color);
-  border-bottom: 2px solid var(--text-color);
-  display: inline-block;
-  padding-bottom: 5px;
-  margin-bottom: 40px;
-}
-
-/* Rodapé */
-footer {
-  padding: 1px;
-  background: var(--card-bg);
-  margin: auto;
-}
-
-footer a {
-  color: var(--link-color);
-  text-decoration: none;
-  transition: transform 0.3s ease; /* Adicionado para animação suave */
-  display: inline-block;
-  padding: 0px 10px;
-}
-
-footer a:hover {
-  transform: scale(1.08);
   text-decoration: underline;
 }
 
 /* Responsividade */
-@media (max-width: 768px) {
+@media (max-width: 860px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .hero-avatar-wrapper {
+    order: -1;
+    justify-content: flex-start;
+  }
+
+  .profile-picture {
+    width: 148px;
+    height: 148px;
+  }
+}
+
+@media (max-width: 640px) {
   main {
-    padding-top: 60px; /* Ajusta o padding para o cabeçalho em telas menores */
+    padding-top: 58px;
   }
 
-  section {
-    padding: 40px 15px;
+  section,
+  #welcome-section {
+    padding: 56px 16px;
   }
 
-  #welcome-section h1 {
-    font-size: 2rem;
+  .hero-actions {
+    width: 100%;
   }
 
-  /* Ajustes para o carrossel na seção Sobre Mim */
-  .carousel-container {
-    padding: 20px;
-  }
-
-  .slide-content h3 {
-    font-size: 1.5rem;
-  }
-
-  .slide-content p {
-    font-size: 1rem;
-  }
-
-  /* Ajustes para a grade de projetos */
-  .project-grid {
-    grid-template-columns: 1fr; /* Uma coluna em telas menores */
-  }
-
-  /* Ajustes para a grade de cursos */
-  .cert-list {
-    grid-template-columns: 1fr; /* Uma coluna em telas menores */
-  }
-
-  /* Ajustes para os links de contato */
-  .contact-links a {
-    font-size: 1rem;
-    padding: 10px 15px;
+  .hero-actions .btn {
+    flex: 1 1 auto;
+    text-align: center;
   }
 }

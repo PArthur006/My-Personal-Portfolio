@@ -1,27 +1,51 @@
 import React from 'react';
+import { HashLink } from 'react-router-hash-link';
 import About from '../About/About';
 import Contact from '../Contact/Contact';
 import FeaturedProjects from '../FeaturedProjects/FeaturedProjects';
-import BackgroundParticles from '../Background/BackgroundParticles';
-import { useTheme } from '../../contexts/ThemeContext';
 import aboutData from '../../data/aboutData';
 
 function Home() {
-  const { theme } = useTheme();
+  const { hero } = aboutData;
 
   return (
     <>
-      <section id="welcome-section">
-        <BackgroundParticles theme={theme} />
+      <section id="welcome-section" aria-labelledby="hero-heading">
         <div className="welcome-content">
-          <img src="/assets/images/personal/Pedro_Foto_Profissional.jpeg" alt="Foto de Pedro Arthur" className="profile-picture" />
-          {aboutData && aboutData.bioTitle ? (
-            <h1 dangerouslySetInnerHTML={{ __html: aboutData.bioTitle }} />
-          ) : (
-            <h1>Pedro Arthur<br />
-              <i className="fas fa-shield-alt"></i> Segurança de Dados <i className="fas fa-shield-alt"></i><br /><br />Portfólio Pessoal
-            </h1>
-          )}
+          <div className="hero-grid">
+            <div className="hero-text">
+              {hero.name && <p className="hero-eyebrow">{hero.name}</p>}
+              <h1 id="hero-heading">{hero.headline}</h1>
+              <p className="hero-subtitle">{hero.subtitle}</p>
+
+              {hero.tags && hero.tags.length > 0 && (
+                <ul className="hero-tags" aria-label="Principais tecnologias">
+                  {hero.tags.map((tag, index) => (
+                    <li className="hero-tag" key={index}>
+                      {tag}
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              <div className="hero-actions">
+                <HashLink smooth to="/projects#" className="btn btn-primary">
+                  {hero.primaryCtaLabel || 'Ver Projetos'}
+                </HashLink>
+                <HashLink smooth to="/#contact" className="btn btn-secondary">
+                  {hero.secondaryCtaLabel || 'Contato / LinkedIn'}
+                </HashLink>
+              </div>
+            </div>
+
+            <div className="hero-avatar-wrapper">
+              <img
+                src="/assets/images/personal/Pedro_Foto_Profissional.jpeg"
+                alt="Retrato profissional de Pedro Arthur Rodrigues"
+                className="profile-picture"
+              />
+            </div>
+          </div>
         </div>
       </section>
       <About />

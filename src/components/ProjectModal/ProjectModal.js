@@ -1,68 +1,138 @@
 import React, { useState, useEffect } from 'react';
-import Slider from 'react-slick';
+import { FaChevronLeft, FaChevronRight } from 'react-icons/fa';
 import './ProjectModal.css';
-import "slick-carousel/slick/slick.css"; 
-import "slick-carousel/slick/slick-theme.css";
 
 function ProjectModal({ project, onClose }) {
   const [isOpen, setIsOpen] = useState(false);
+  const [imageIndex, setImageIndex] = useState(0);
 
   useEffect(() => {
-    if (project) {
-      // Atraso mínimo para garantir que o DOM seja renderizado antes da transição
-      const timer = setTimeout(() => setIsOpen(true), 10);
-      return () => clearTimeout(timer);
-    } else {
+    if (!project) {
       setIsOpen(false);
+      return;
     }
-  }, [project]);
+
+    setImageIndex(0);
+    const timer = setTimeout(() => setIsOpen(true), 10);
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      clearTimeout(timer);
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [project, onClose]);
 
   if (!project) {
     return null;
   }
 
-  const settings = {
-    dots: true,
-    infinite: true,
-    speed: 500,
-    slidesToShow: 1,
-    slidesToScroll: 1,
-    adaptiveHeight: true
+  const images =
+    project.carouselImages && project.carouselImages.length > 0
+      ? project.carouselImages
+      : project.imageUrl
+        ? [project.imageUrl]
+        : [];
+
+  const handlePrevImage = () => {
+    setImageIndex((prev) => (prev - 1 + images.length) % images.length);
+  };
+
+  const handleNextImage = () => {
+    setImageIndex((prev) => (prev + 1) % images.length);
   };
 
   return (
-    <div className={`modal-overlay ${isOpen ? 'open' : ''}`} onClick={onClose}>
+    <div
+      className={`modal-overlay ${isOpen ? 'open' : ''}`}
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-project-title"
+    >
       <div className="modal-content" onClick={(e) => e.stopPropagation()}>
-        <button className="close-button" onClick={onClose}>X</button>
-        <h2>{project.title}</h2>
-        <div className="carousel-container">
-          <Slider {...settings}>
-            {project.carouselImages && project.carouselImages.length > 0 ? (
-              project.carouselImages.map((img, index) => (
-                <div key={index} className="carousel-image-wrapper">
-                  <img src={img} alt={`${project.title} screenshot ${index + 1}`} className="carousel-image" />
-                </div>
-              ))
-            ) : (
-              <div className="carousel-image-wrapper">
-                <img src={project.imageUrl} alt={project.title} className="carousel-image" />
-                <p>Mais imagens serão adicionadas em breve.</p>
+        <button
+          type="button"
+          className="close-button"
+          onClick={onClose}
+          aria-label="Fechar detalhes do projeto"
+        >
+          ✕
+        </button>
+        <h2 id="modal-project-title">{project.title}</h2>
+
+        {images.length > 0 ? (
+          <div className="modal-gallery">
+            <div className="carousel-image-wrapper">
+              <img
+                src={images[imageIndex]}
+                alt={`${project.title} — captura ${imageIndex + 1}`}
+                className="carousel-image"
+              />
+            </div>
+            {images.length > 1 && (
+              <div className="modal-gallery-controls">
+                <button
+                  type="button"
+                  onClick={handlePrevImage}
+                  aria-label="Imagem anterior"
+                >
+                  <FaChevronLeft aria-hidden="true" />
+                </button>
+                <span className="modal-gallery-counter">
+                  {imageIndex + 1} / {images.length}
+                </span>
+                <button
+                  type="button"
+                  onClick={handleNextImage}
+                  aria-label="Próxima imagem"
+                >
+                  <FaChevronRight aria-hidden="true" />
+                </button>
               </div>
             )}
-          </Slider>
-        </div>
-        <div className="technologies modal-technologies">
-            {project.technologies && project.technologies.map((tech, i) => (
-                <span key={i} className="tech-badge">{tech}</span>
+          </div>
+        ) : (
+          <div className="project-card-placeholder modal-placeholder">
+            <span className="project-category-pill">{project.category}</span>
+            <span className="project-placeholder-title">{project.title}</span>
+          </div>
+        )}
+
+        {project.technologies && project.technologies.length > 0 && (
+          <div className="technologies modal-technologies">
+            {project.technologies.map((tech, i) => (
+              <span key={i} className="tech-badge">
+                {tech}
+              </span>
             ))}
-        </div>
+          </div>
+        )}
+
         <p>{project.description}</p>
-        <div className="project-links">
-            <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">GitHub</a>
-            {project.liveUrl !== '#' && 
-                <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">Demo</a>
-            }
-        </div>
+
+        {(project.githubUrl !== '#' || project.liveUrl !== '#') && (
+          <div className="project-links">
+            {project.githubUrl && project.githubUrl !== '#' && (
+              <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
+                GitHub
+              </a>
+            )}
+            {project.liveUrl && project.liveUrl !== '#' && (
+              <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+                Demo
+              </a>
+            )}
+          </div>
+        )}
       </div>
     </div>
   );

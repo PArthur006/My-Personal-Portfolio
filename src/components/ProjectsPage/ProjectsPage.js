@@ -1,20 +1,20 @@
-import React, { useState, useEffect } from 'react';
+import React, { useMemo, useState } from 'react';
 import { projectsData } from '../../data/projectsData';
 import coursesData from '../../data/coursesData';
 import Courses from '../Courses/Courses';
 import Projects from '../Projects/Projects';
 import ProjectModal from '../ProjectModal/ProjectModal';
-import AOS from 'aos';
 import './ProjectsPage.css';
 import Certifications from '../Certifications/Certifications';
 
 function ProjectsPage() {
-  const [activeCategory, setActiveCategory] = useState('Data & Infrastructure');
+  const [activeCategory, setActiveCategory] = useState('Todos');
   const [selectedProject, setSelectedProject] = useState(null);
 
-  useEffect(() => {
-    AOS.refresh();
-  }, [activeCategory]);
+  const categories = useMemo(
+    () => ['Todos', ...Array.from(new Set(projectsData.map((project) => project.category)))],
+    []
+  );
 
   const handleCategoryChange = (category) => {
     setActiveCategory(category);
@@ -28,25 +28,38 @@ function ProjectsPage() {
     setSelectedProject(null);
   };
 
-  const filteredProjects = projectsData.filter(project => project.category === activeCategory);
-  const categoryBlock = coursesData.find(c => c.category === activeCategory);
-  const filteredCourses = (categoryBlock && categoryBlock.companies)
-    ? categoryBlock.companies.map(comp => ({ institution: comp.name, items: comp.items }))
-    : [];
+  const filteredProjects =
+    activeCategory === 'Todos'
+      ? projectsData
+      : projectsData.filter((project) => project.category === activeCategory);
+
+  const filteredCourses =
+    activeCategory === 'Todos'
+      ? coursesData
+      : coursesData.filter(
+          (course) => course.categories && course.categories.includes(activeCategory)
+        );
 
   return (
     <div className="portfolio-page">
-      <div className="category-tabs" data-aos="fade-down">
-        <button onClick={() => handleCategoryChange('Data & Infrastructure')} className={activeCategory === 'Data & Infrastructure' ? 'active' : ''}>Data & Infrastructure</button>
-        <button onClick={() => handleCategoryChange('Software Engineering')} className={activeCategory === 'Software Engineering' ? 'active' : ''}>Software Engineering</button>
+      <div className="category-tabs" role="tablist" aria-label="Filtrar projetos por área">
+        {categories.map((category) => (
+          <button
+            key={category}
+            type="button"
+            role="tab"
+            aria-selected={activeCategory === category}
+            onClick={() => handleCategoryChange(category)}
+            className={activeCategory === category ? 'active' : ''}
+          >
+            {category}
+          </button>
+        ))}
       </div>
-      <div key={activeCategory} data-aos="fade-up">
-        <Courses courses={filteredCourses} />
-        <Projects 
-          projects={filteredProjects} 
-          onProjectClick={handleProjectClick} 
-        />
+      <div key={activeCategory} className="category-content-transition">
+        <Projects projects={filteredProjects} onProjectClick={handleProjectClick} />
         <Certifications />
+        <Courses courses={filteredCourses} />
       </div>
       <ProjectModal project={selectedProject} onClose={handleCloseModal} />
     </div>
